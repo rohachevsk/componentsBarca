@@ -1,24 +1,22 @@
-import logo from './logo.svg';
+import { useMemo } from "react";
 import './App.css';
+import SecondComponent from "./components/secondComponents";
+import FirstComponent from "./components/firstComponents";
+
+const styleSets = ["classic", "night", "light"];
+
+function getRandomStyleSet() {
+  return styleSets[Math.floor(Math.random() * styleSets.length)];
+}
 
 function App() {
+  const styleSet = useMemo(() => getRandomStyleSet(), []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+   <div className={`app app--${styleSet}`}>
+    <FirstComponent />
+    <SecondComponent />
+   </div>
   );
 }
 
